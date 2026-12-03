@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "manyup"
+version = "1.0.0"
+description = "ManyUp: multi-view, feature-agnostic upsampling of vision foundation model features"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.9"
+dependencies = ["torch>=2.4", "numpy", "pillow"]
+
+[tool.setuptools]
+packages = ["manyup"]
