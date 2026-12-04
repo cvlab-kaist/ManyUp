@@ -42,6 +42,10 @@
 
 ## Overview
 
+<p align="center">
+  <img src="assets/architecture.png" alt="ManyUp architecture and geometry-aware attention" width="100%" />
+</p>
+
 **ManyUp** (**M**ulti-view **Any** Feature **Up**sampling) is a feature-agnostic framework that jointly upsamples and
 aggregates multi-view features from any frozen visual foundation model (VFM) in a single feed-forward pass. Instead of
 learning correspondences implicitly with all-to-all cross-view attention, ManyUp uses dense 3D pointmaps from geometric
@@ -92,9 +96,10 @@ ViT-B/16, SigLIP 2 ViT-B/16 and PixelCLIP features, on ScanNet++, Hypersim, DL3D
 
 ```python
 import torch
+from manyup import load_manyup
 from manyup.backbones import VGGTOmegaPointmaps, dinov3_features
 
-manyup = torch.hub.load("cvlab-kaist/ManyUp", "manyup").cuda()       # or manyup.load_manyup("manyup.pth")
+manyup = torch.hub.load("cvlab-kaist/ManyUp", "manyup").cuda()       # or load_manyup("manyup.pth").cuda()
 dinov3 = torch.hub.load("facebookresearch/dinov3", "dinov3_vith16plus", weights="dinov3_vith16plus.pth").cuda().eval()
 geometry = VGGTOmegaPointmaps("vggt_omega_1b_512.pt", device="cuda")
 
