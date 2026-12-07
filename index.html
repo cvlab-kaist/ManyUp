@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ManyUp: Multi-View Any Feature Upsampling</title>
+<meta name="description" content="ManyUp is a feature-agnostic framework that jointly upsamples and aggregates multi-view features from any frozen visual foundation model in a single feed-forward pass.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ManyUp: Multi-View Any Feature Upsampling">
+<meta property="og:description" content="ManyUp is a feature-agnostic framework that jointly upsamples and aggregates multi-view features from any frozen visual foundation model in a single feed-forward pass.">
+<meta property="og:url" content="https://cvlab-kaist.github.io/ManyUp/">
+<meta property="og:image" content="https://cvlab-kaist.github.io/ManyUp/thumb.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=STIX+Two+Text:ital@1&display=swap">
+<link rel="stylesheet" href="static/css/style.css">
+<script>document.documentElement.classList.add("rv-on");</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="mark" viewBox="0 0 48 48">
+      <rect x="0" y="0" width="22" height="22" rx="5" fill="#B9BCEC"/>
+      <rect x="0" y="26" width="22" height="22" rx="5" fill="#D9DBF5"/>
+      <rect x="26" y="26" width="22" height="22" rx="5" fill="#8F94DF"/>
+      <rect x="26" y="12" width="10" height="10" rx="3" fill="#7076D5"/>
+      <rect x="38" y="12" width="10" height="10" rx="3" fill="#6066CE"/>
+      <rect x="26" y="0" width="10" height="10" rx="3" fill="#5A60CA"/>
+      <rect x="38" y="0" width="4" height="4" rx="1.2" fill="#4C52BF"/>
+      <rect x="44" y="0" width="4" height="4" rx="1.2" fill="#363A94"/>
+      <rect x="38" y="6" width="4" height="4" rx="1.2" fill="#363A94"/>
+      <rect x="44" y="6" width="4" height="4" rx="1.2" fill="#4C52BF"/>
+    </symbol>
+  </defs>
+</svg>
+
+<aside class="rail" aria-label="Page navigation">
+  <a class="brand" href="#top"><b>Many<span>Up</span></b></a>
+  <p class="sub">Multi-View Any Feature Upsampling</p>
+  <nav class="toc" aria-label="Sections">
+    <a href="#overview">Overview</a><a href="#motivation">Motivation</a><a href="#method">Method</a>
+    <a href="#features">Feature<br>visualization</a><a href="#results">Results</a><a href="#bibtex">BibTeX</a>
+  </nav>
+</aside>
+
+<header class="topbar"><div class="in">
+  <a class="brand" href="#top"><b>Many<span>Up</span></b></a>
+  <nav class="topnav" aria-label="Sections">
+    <a href="#overview">Overview</a><a href="#motivation">Motivation</a><a href="#method">Method</a>
+    <a href="#features">Feature visualization</a><a href="#results">Results</a><a href="#bibtex">BibTeX</a>
+  </nav>
+</div></header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <span class="venue reveal" style="--d:60ms"><i></i>arXiv preprint</span>
+      <div class="wordmark reveal" style="--d:120ms"><h1>Many<span>Up</span></h1></div>
+      <p class="tagline reveal" style="--d:180ms">Multi-View Any Feature Upsampling</p>
+      <p class="acr reveal" style="--d:220ms"><b>M</b>ulti-view <b>Any</b> feature <b>Up</b>sampling for any frozen visual foundation model</p>
+      <p class="authors reveal" style="--d:240ms"><span><a href="https://hdeori.github.io/">Hyeonseo Yu</a><sup>*</sup></span>, <span><a href="https://hyunahko.github.io/">Hyunah Ko</a><sup>*</sup></span>, <span><a href="https://mungyeom011.github.io/">Mungyeom Kim</a><sup>*</sup></span>, <span><a href="https://crepejung00.github.io/">Jaewoo Jung</a></span>, <span><a href="https://hg010303.github.io/">Honggyu An</a></span>,<br class="fx-aubr"> <span><a href="https://mskwak01.github.io/">Minseop Kwak</a></span>, <span><a href="https://onground-korea.github.io/">Jisang Han</a></span>, <span><a href="https://yejich.github.io/">Yeji Choi</a></span>, <span><a href="https://sites.google.com/view/minjeon/home">Minkyeong Jeon</a></span>, <span><a href="https://cvlab.kaist.ac.kr/">Seungryong Kim</a><sup>†</sup></span></p>
+      <p class="affil reveal" style="--d:260ms">KAIST AI</p>
+      <p class="note-eq reveal" style="--d:270ms"><sup>*</sup>Equal contribution &nbsp;·&nbsp; <sup>†</sup>Corresponding author</p>
+      <div class="btns reveal" style="--d:290ms">
+        <span class="btn soon" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>Paper<span class="tag">Soon</span></span>
+        <a class="btn" href="https://github.com/cvlab-kaist/ManyUp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 17l-5-5 5-5M16 7l5 5-5 5"/></svg>Code</a>
+        <a class="btn" href="#bibtex"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg>BibTeX</a>
+      </div>
+      <p class="tldr reveal" style="--d:340ms"><b>TL;DR</b>ManyUp <mark class="hl">jointly upsamples and aggregates</mark> multi-view features from <mark class="hl">any frozen VFM</mark> in a single feed-forward pass, using 3D pointmaps so that each pixel attends to nearby patches across all views.</p>
+    </div>
+  </div>
+
+  <section id="overview">
+    <div class="wrap">
+      <div class="shead reveal">
+        <span class="eyebrow">Overview</span>
+        <h2>Overview video</h2>
+      </div>
+      <div class="card video reveal" style="--d:80ms">
+        <div class="frame"><video id="vid" controls preload="none" playsinline poster="video/poster_start.jpg" src="video/manyup_supplementary.mp4" aria-label="ManyUp overview video, 1 min 49 s"></video></div>
+        <div class="chapters" id="chapters"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="motivation" class="band">
+    <div class="wrap">
+      <div class="shead reveal">
+        <span class="eyebrow">Motivation</span>
+        <h2>Prior work addresses coarse patch resolution and cross-view inconsistency <mark class="hl">in isolation</mark>.</h2>
+        <p class="lead"><b class="fx-who">VFMs</b> encode each image alone on a coarse patch grid, so thin structures blur and the same surface gets<br class="fx-lbr2"> different features across views. <b class="fx-who">Per-view upsamplers</b> sharpen the features, but they still differ between views. <b class="fx-who">3D-aware fine-tuning</b> adapts the encoder to make its features more consistent, but they stay coarse. <span class="fx-key"><b>ManyUp</b> upsamples and aggregates all views together, so its features are sharp and consistent across views.</span></p>
+      </div>
+      <div class="fx-tw reveal" id="mt-wrap">
+      <div class="card ex-card">
+        <div class="ex-head">
+          <div class="mt-tb"><span class="card-title">Features at a corresponding point in two views</span><div class="card-sub mt-sub">The middle row zooms into the same point in each view.</div></div>
+          <div class="mt-pick"><button type="button" class="mt-fb" id="mt-prev" aria-label="Previous scene"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg></button><div class="scenes" id="ex-scenes" role="group" aria-label="Example scene"></div><button type="button" class="mt-fb" id="mt-next" aria-label="Next scene"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></button></div>
+        </div>
+        <div class="ex-scroll"><div class="exgrid" id="exgrid"></div></div>
+      </div>
+      </div>
+      <div class="insight">
+        <div><h3>Upsampling helps aggregation</h3><p>Resolving object boundaries at the pixel level tells which 3D surfaces correspond across views.</p></div>
+        <div><h3>Aggregation helps upsampling</h3><p>A view that captures the same surface at closer range or without occlusion helps sharpen local details.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="method">
+    <div class="wrap">
+      <div class="shead reveal">
+        <span class="eyebrow">Method</span>
+        <h2>Each pixel attends to nearby patches in 3D,<br class="fx-lbr"> across all views.</h2>
+        <p class="lead">ManyUp keeps AnyUp's feature-agnostic query–key attention and extends its 2D window<br class="fx-lbr"> to a multi-view <b class="fx-who">3D neighborhood</b>, built from off-the-shelf pointmaps (e.g., VGGT-Ω).<br class="fx-lbr"> The attention weights are guided by two geometric cues: <b class="fx-who">relative 3D position</b> and <b class="fx-who">3D patch extent</b>.<br class="fx-lbr"> The values are the raw VFM tokens, so the output stays in the VFM's native feature space.</p>
+      </div>
+      <div class="card card-pad mcard reveal" id="mcard">
+        <div class="mpane" id="mp-arch"><img src="img/arch_v2.jpg" width="2400" height="812" alt="ManyUp architecture: query, key and value encoders feed a geometry-aware attention that uses 3D k-NN, 3D RoPE and the 3D patch extent."></div>
+        <div class="mpane mr" id="mr" role="region" aria-label="Geometry-aware attention on a real scene">
+          <div class="mr-title">Geometry-aware attention on a real scene</div>
+          <div class="mr-top"><div class="mr-steps" id="mr-steps" role="group" aria-label="Jump to a step"></div><button class="mr-pp" id="mr-pp" type="button">Pause</button></div>
+          <div class="mr-stage" id="mr-stage">
+            <canvas id="mr-cv" aria-label="3D view of the scene mesh, the patch centroids and the attention of one query pixel"></canvas>
+            <div class="mr-status" id="mr-status">Loading the 3D scene…</div>
+            <div class="mr-thumbs" id="mr-thumbs"></div>
+            <div class="mr-legend"><span><i style="background:#4C52BF"></i>query pixel</span><span><i class="sq" style="background:conic-gradient(#e06,#0c8,#36f,#e06)"></i>patch centroid, VFM feature color</span><span><i style="background:#B79A86"></i>pixels of the top patches (RGB)</span><span><i class="sq" style="background:#D5D6E0"></i>not retrieved</span></div>
+          </div>
+          <div class="mr-cap" id="mr-cap" aria-live="polite"></div>
+        </div>
+      </div>
+      <div class="train">
+        <div class="shead reveal" style="margin-bottom:0">
+          <h3 style="font-size:1.35rem;letter-spacing:-.02em">Training</h3>
+          <p class="lead" style="font-size:1rem">The VFM and the pointmaps stay frozen; only the upsampler is trained, with two losses.</p>
+        </div>
+        <div class="tfig">
+          <figure class="card tcard reveal">
+            <div class="tc-title">Cross-view consistency</div>
+            <div class="corr">
+              <span class="cl">Image</span><div class="tile"><img src="viewer/upmv/hs_ai_008_005_s039_v1_rgb.jpg" alt="" loading="lazy"><span class="mk" style="left:66.99%;top:35.74%"></span></div><span class="mid"><svg viewBox="0 0 60 12" aria-hidden="true"><path d="M2 6 H58" stroke="#8C8FA6" stroke-width="1.6" stroke-dasharray="4 4"/></svg>same 3D point</span><div class="tile"><img src="viewer/upmv/hs_ai_008_005_s039_v2_rgb.jpg" alt="" loading="lazy"><span class="mk" style="left:33.01%;top:42.38%"></span></div>
+              <span class="cl ours">ManyUp</span><div class="tile"><img src="viewer/upmv/hs_ai_008_005_s039_v1_manyup_gt_qknn.jpg" alt="" loading="lazy"><span class="mk" style="left:66.99%;top:35.74%"></span></div><span class="mid loss"><svg viewBox="0 0 60 12" aria-hidden="true"><path d="M8 6 H52 M8 6 l5 -4 M8 6 l5 4 M52 6 l-5 -4 M52 6 l-5 4" stroke="#4C52BF" stroke-width="2" fill="none" stroke-linecap="round"/></svg>loss</span><div class="tile"><img src="viewer/upmv/hs_ai_008_005_s039_v2_manyup_gt_qknn.jpg" alt="" loading="lazy"><span class="mk" style="left:33.01%;top:42.38%"></span></div>
+            </div>
+            <figcaption class="cap">For pixels in two views that see the same 3D point, a loss pulls their upsampled features together.</figcaption>
+          </figure>
+          <figure class="card tcard reveal" style="--d:100ms">
+            <div class="tc-title">Local-crop supervision</div>
+            <div class="corr cz"><svg class="cz-link" aria-hidden="true"><polygon/><line/><line/></svg>
+              <span class="cl">Image</span><div class="tile"><img src="img/m/crop2_full.jpg" alt="" loading="lazy"><span class="cbox"></span></div><span class="mid czl">zoom in</span><div class="tile cz-crop"><img src="img/m/crop2_hi.jpg" alt="" loading="lazy"><span class="tag l">Crop</span></div>
+              <span class="cl ours">ManyUp</span><div class="tile"><img src="img/m/crop3_manyup.jpg" alt="" loading="lazy"></div><span class="mid loss"><svg viewBox="0 0 60 12" aria-hidden="true"><path d="M8 6 H52 M8 6 l5 -4 M8 6 l5 4" stroke="#4C52BF" stroke-width="2" fill="none" stroke-linecap="round"/></svg>loss</span><div class="tile"><img src="img/m/crop3_target.jpg" alt="" loading="lazy"><span class="tag l bot ours">Target</span></div><span class="fx-vfm">VFM<svg viewBox="0 0 10 12" aria-hidden="true"><path d="M5 1 V10 M5 10 l-3.5 -3.5 M5 10 l3.5 -3.5" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </div>
+            <figcaption class="cap">A <span class="fx-nb">zoomed-in</span> crop gives a <span class="fx-nb">high-resolution</span> VFM target, which keeps ManyUp's features sharp and in its semantic space.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="band">
+    <div class="wrap">
+      <div class="shead reveal">
+        <span class="eyebrow">Feature visualization</span>
+        <h2>Fine-grained, view-consistent upsampled features.</h2>
+      </div>
+      <div class="subhead reveal xb-head" id="xb-x2d"><h3>Fine details within each view</h3><p><span class="fx-sen">Pick a scene and a baseline, then <span class="fx-ptr">move the pointer</span><span class="fx-tch">drag</span> across the picture.</span> <span class="fx-sen">The left side shows the baseline, the right side ManyUp.</span></p></div>
+      <div class="xpane" id="xp-x2d" role="group" aria-label="Fine details within each view">
+        <div class="card ex-card">
+          <div class="cmp-grid fx-pf">
+            <div class="fx-side">
+              <div class="fx-grp"><span class="fx-micro">Compare ManyUp with</span><span class="fx-vs" id="up-base" role="group" aria-label="Baseline"></span></div>
+              <div class="fx-grp fx-sc"><div class="fx-step"><span class="fx-cnt" id="up-cnt" aria-live="polite">Scene 1 of 6</span><button type="button" class="mt-fb" id="up-prev" aria-label="Previous scene"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg></button><button type="button" class="mt-fb" id="up-next" aria-label="Next scene"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></button></div><div class="scenes fx-thumbs" id="up-scenes" role="group" aria-label="Scene"></div></div>
+              <div class="fx-grp"><span class="fx-micro">Input</span><div class="fx-pairs">
+                <figure><div class="tile"><img id="up-rgb" alt="Input image"></div><figcaption>Image</figcaption></figure>
+                <figure><div class="tile"><img id="up-lr" class="px" alt="Low-resolution features (PCA)"></div><figcaption>Low-res VFM features</figcaption></figure>
+              </div></div>
+            </div>
+            <div class="tile cmp" id="cmp" role="slider" tabindex="0" aria-label="Split between the baseline and ManyUp" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+              <img id="up-base-img" alt="Baseline upsampled features (PCA)">
+              <img id="up-ours-img" class="top" alt="ManyUp upsampled features (PCA)">
+              <span class="bar"></span>
+              <span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></span>
+              <span class="tag l" id="up-base-tag">Bilinear</span><span class="tag r ours">ManyUp</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="subhead reveal xb-head" id="xb-xmv"><h3>Consistency across views</h3><p><span class="fx-sen">Pick a scene and a baseline.</span> <span class="fx-sen">The circle marks the same 3D point across views, and the last column zooms into it.</span></p></div>
+      <div class="xpane" id="xp-xmv" role="group" aria-label="Consistency across views">
+      <div class="card ex-card">
+        <div class="fx-mvl"><div class="fx-side fx-mvside"><div class="fx-grp"><span class="fx-micro">Compare ManyUp with</span><div class="fx-vs" id="mv-base" role="group" aria-label="Baseline shown above ManyUp"><button type="button" data-k="Bilinear" aria-pressed="false">Bilinear</button><button type="button" data-k="NAF" aria-pressed="false">NAF</button><button type="button" data-k="AnyUp" aria-pressed="true">AnyUp</button></div></div><div class="fx-grp fx-sc"><div class="fx-step"><span class="fx-cnt" id="mv-cnt" aria-live="polite">Scene 1 of 6</span><button type="button" class="mt-fb" id="mv-prev" aria-label="Previous scene"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg></button><button type="button" class="mt-fb" id="mv-next" aria-label="Next scene"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></button></div><div class="scenes fx-thumbs fx-mvs" id="mv-scenes" role="group" aria-label="Multi-view scene"></div></div></div>
+        <div class="mvtab"><div class="mvgrid" id="mvgrid"></div></div></div>
+      </div>
+
+      </div>
+      <div class="subhead reveal xb-head" id="xb-x3d"><h3>3D feature lifting</h3><p><span class="fx-sen">Pick a scene and a baseline.</span> <span class="fx-sen">Drag to rotate; <span class="fx-ptr">scroll</span><span class="fx-tch">pinch</span> or use the buttons to zoom.</span></p></div>
+      <div class="xpane" id="xp-x3d" role="group" aria-label="3D feature lifting">
+      <div class="card ex-card">
+        <div class="fx-v3bar"><div class="fx-grp"><span class="fx-micro">Compare ManyUp with</span><div class="fx-vs" id="v3-base" role="group" aria-label="3D encoder shown next to ManyUp"><button type="button" data-k="Sonata" aria-pressed="true">Sonata</button><button type="button" data-k="Concerto" aria-pressed="false">Concerto</button><button type="button" data-k="Utonia" aria-pressed="false">Utonia</button></div></div><div class="fx-v3slot" id="v3-toolslot"></div></div>
+        <div class="fx-v3all" id="v3-all" role="group" aria-label="Scene"><span class="fx-sg"><span class="fx-micro">Indoor</span><span class="fx-nums"><button type="button" data-id="indoor1" aria-label="Indoor 1" aria-pressed="true">1</button><button type="button" data-id="indoor2" aria-label="Indoor 2" aria-pressed="false">2</button><button type="button" data-id="indoor3" aria-label="Indoor 3" aria-pressed="false">3</button><button type="button" data-id="indoor4" aria-label="Indoor 4" aria-pressed="false">4</button><button type="button" data-id="indoor5" aria-label="Indoor 5" aria-pressed="false">5</button><button type="button" data-id="indoor6" aria-label="Indoor 6" aria-pressed="false">6</button></span></span><span class="fx-sg"><span class="fx-micro">Outdoor</span><span class="fx-nums"><button type="button" data-id="outdoor1" aria-label="Outdoor 1" aria-pressed="false">1</button><button type="button" data-id="outdoor2" aria-label="Outdoor 2" aria-pressed="false">2</button><button type="button" data-id="outdoor3" aria-label="Outdoor 3" aria-pressed="false">3</button><button type="button" data-id="outdoor4" aria-label="Outdoor 4" aria-pressed="false">4</button><button type="button" data-id="outdoor5" aria-label="Outdoor 5" aria-pressed="false">5</button><button type="button" data-id="outdoor6" aria-label="Outdoor 6" aria-pressed="false">6</button></span></span><span class="fx-sg"><span class="fx-micro">Object</span><span class="fx-nums"><button type="button" data-id="object1" aria-label="Object 1" aria-pressed="false">1</button><button type="button" data-id="object2" aria-label="Object 2" aria-pressed="false">2</button><button type="button" data-id="object3" aria-label="Object 3" aria-pressed="false">3</button><button type="button" data-id="object4" aria-label="Object 4" aria-pressed="false">4</button><button type="button" data-id="object5" aria-label="Object 5" aria-pressed="false">5</button><button type="button" data-id="object6" aria-label="Object 6" aria-pressed="false">6</button><button type="button" data-id="object7" aria-label="Object 7" aria-pressed="false">7</button><button type="button" data-id="object8" aria-label="Object 8" aria-pressed="false">8</button></span></span></div>
+        <div class="v3-top" hidden>
+          
+          <span class="seg" id="v3-tabs" role="tablist" aria-label="Scene type"></span>
+        </div>
+        <div class="scenes sbar" id="v3-cards" role="group" aria-label="Scene" hidden></div>
+        <div class="v3-wait" id="v3-wait">Loading the 3D viewer…</div><div class="v3-stage" id="v3-stage"><canvas id="v3-cv" aria-label="3D point cloud viewer"></canvas><div class="pair" id="v3-pair" data-fx-base="Sonata"></div></div><div class="fx-v3step"><button type="button" class="mt-fb" id="v3-prev" aria-label="Previous scene"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg></button><span class="fx-cnt" id="v3-cnt" aria-live="polite">Indoor 1 of 6</span><button type="button" class="mt-fb" id="v3-next" aria-label="Next scene"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></button></div>
+        
+      </div>
+      </div>
+      </div>
+  </section>
+
+  <section id="results">
+    <div class="wrap">
+      <div class="shead reveal" id="downstream">
+        <span class="eyebrow">Results</span>
+        <h2>Downstream tasks and applications.</h2>
+        <p class="lead">ManyUp features can be used directly in 2D or lifted to 3D.</p>
+      </div>
+      <div class="subhead reveal xb-head" id="rb-quan"><h3>Quantitative results</h3></div>
+      <div class="dtabs reveal" role="tablist" aria-label="Downstream tasks" id="rtabs" style="--d:60ms"></div>
+      <div class="fx-tw reveal" id="rt-wrap" style="--d:120ms">
+        <div id="rpane" role="tabpanel" aria-live="polite"></div>
+      </div>
+      <div class="subhead reveal xb-head" id="rb-qual"><h3>Qualitative results</h3></div>
+      <div class="dtabs reveal" role="tablist" aria-label="Tasks with qualitative results" id="qtabs" style="--d:60ms"></div>
+      <div class="fx-tw reveal" id="qt-wrap" style="--d:120ms">
+        <div id="qpane" role="tabpanel" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="bibtex" class="band">
+    <div class="wrap">
+      <div class="shead reveal">
+        <span class="eyebrow">Citation</span>
+        <h2>BibTeX</h2>
+      </div>
+      <div class="bibwrap reveal" style="--d:60ms">
+        <button class="copy" id="copy" type="button">Copy</button>
+        <pre class="bib" id="bibtext">@article{yu2026manyup,
+  title   = {ManyUp: Multi-View Any Feature Upsampling},
+  author  = {Yu, Hyeonseo and Ko, Hyunah and Kim, Mungyeom and Jung, Jaewoo and An, Honggyu and Kwak, Minseop and Han, Jisang and Choi, Yeji and Jeon, Minkyeong and Kim, Seungryong},
+  journal = {TBD},
+  year    = {2026}
+}</pre>
+      </div>
+    </div>
+  </section>
+</main>
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Enlarged figure"><button class="btn x" id="lbx" type="button">Close</button><img id="lbimg" alt=""></div>
+
+<script src="static/js/main.js"></script>
+<script src="static/js/viewer3d.js"></script>
+<script src="static/js/reveal.js"></script>
+<script src="static/js/effects.js"></script>
+</body>
+</html>
