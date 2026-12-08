@@ -28,8 +28,9 @@
 
 <p align="center">
   <a href="https://cvlab-kaist.github.io/ManyUp/"><img src="https://img.shields.io/badge/Project-Page-blue" /></a>
-  <img src="https://img.shields.io/badge/arXiv-coming%20soon-lightgrey" />
+  <a href="https://arxiv.org/abs/2612.10935"><img src="https://img.shields.io/badge/arXiv-2612.10935-b31b1b" /></a>
   <a href="https://github.com/cvlab-kaist/ManyUp/releases/tag/v1.0"><img src="https://img.shields.io/badge/Weights-v1.0-yellow" /></a>
+  <a href="https://huggingface.co/hdeori/ManyUp"><img src="https://img.shields.io/badge/🤗 Model-Hugging Face-yellow" /></a>
 </p>
 
 <p align="center">
@@ -38,6 +39,7 @@
 
 ## News
 
+- **2026-12-04**: Paper released on [arXiv](https://arxiv.org/abs/2612.10935).
 - **2026-12-04**: Initial code and model release (inference).
 
 ## Overview
@@ -81,8 +83,8 @@ licenses:
 
 ## Pretrained Weights
 
-`manyup.pth` (3.4 MB) is attached to the [v1.0 release](https://github.com/cvlab-kaist/ManyUp/releases/tag/v1.0);
-torch.hub downloads it automatically:
+`manyup.pth` (3.4 MB) is attached to the [v1.0 release](https://github.com/cvlab-kaist/ManyUp/releases/tag/v1.0) and is also
+available on Hugging Face ([hdeori/ManyUp](https://huggingface.co/hdeori/ManyUp)); torch.hub downloads it automatically:
 
 ```python
 import torch
@@ -141,7 +143,14 @@ writes `out/pca.png`: the input views (top), their low-resolution DINOv3 feature
 
 ## Citation
 
-The BibTeX entry will be added with the paper.
+```bibtex
+@article{yu2026manyup,
+  title   = {ManyUp: Multi-View Any Feature Upsampling},
+  author  = {Yu, Hyeonseo and Ko, Hyunah and Kim, Mungyeom and Jung, Jaewoo and An, Honggyu and Kwak, Minseop and Han, Jisang and Choi, Yeji and Jeon, Minkyeong and Kim, Seungryong},
+  journal = {arXiv preprint arXiv:2612.10935},
+  year    = {2026}
+}
+```
 
 ## Acknowledgement
 
